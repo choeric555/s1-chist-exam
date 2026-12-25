@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#5c1111" />
+  <meta name="application-name" content="中一中史" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="強攻初一中史上考" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="中一中史" />
   <title>強心法 之 強攻初一中史上考 by YK CHO</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="shortcut icon" type="image/png" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -119,16 +127,21 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: #991b1b;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #2a1242;
   color: var(--bronze-gold);
   border: 2px solid var(--bronze-bright);
-  box-shadow: inset 0 0 0 2px rgba(246, 211, 121, 0.3), 0 3px 10px rgba(0, 0, 0, 0.35);
-  font-family: "Noto Serif TC", serif;
-  font-size: 20px;
-  font-weight: 900;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.seal-mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .brand-mini-stack {
   display: flex;
@@ -249,20 +262,24 @@ body {
 .home-hero > * { position: relative; z-index: 1; }
 
 .seal-large {
-  width: 82px;
-  height: 82px;
+  width: 112px;
+  height: 112px;
   margin: 0 auto 14px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #b91c1c 0%, #7f1d1d 100%);
+  border-radius: 22px;
+  background: #2a1242;
   color: var(--bronze-gold);
   border: 3px solid var(--bronze-bright);
-  box-shadow: inset 0 0 0 4px rgba(246, 211, 121, 0.25), 0 12px 28px rgba(0, 0, 0, 0.4);
-  font-family: "Noto Serif TC", serif;
-  font-size: 44px;
-  font-weight: 900;
+  box-shadow: 0 0 0 4px rgba(246, 211, 121, 0.2), 0 14px 32px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+.seal-large-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .home-kicker {
   display: inline-flex;
@@ -1714,6 +1731,75 @@ body {
   border: 1px solid #f59e0b;
 }
 
+/* 老師／超級管理員全實名榜單與鎮國文物得獎檢視 */
+.admin-realname-banner {
+  background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+  border: 1.5px solid var(--jade);
+  border-left: 5px solid var(--jade);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: #064e3b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.artifact-card.clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.artifact-card.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--cinnabar-700);
+}
+.artifact-card.selected-filter {
+  border-color: var(--cinnabar-700);
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.18), var(--shadow-md);
+  background: linear-gradient(160deg, #fffdf9 0%, #fee2e2 100%);
+}
+.award-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.8px;
+  font-weight: 700;
+  background: var(--bronze-light);
+  color: var(--bronze-deep);
+  border: 1px solid rgba(229, 185, 99, 0.7);
+  white-space: nowrap;
+}
+.a2hs-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 14px;
+}
+.a2hs-preview-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  border: 2px solid var(--bronze-bright);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  object-fit: cover;
+}
+.a2hs-preview-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 @media (max-width: 780px) {
   .poster-studio-grid { grid-template-columns: 1fr; }
 }
@@ -1829,7 +1915,7 @@ body {
   <header id="topBar" class="top-bar hidden">
     <div class="top-bar-inner">
       <div class="brand-mini" id="topBrandBtn" role="button" tabindex="0">
-        <span class="seal-mini">史</span>
+        <span class="seal-mini"><img id="topBrandIconImg" class="seal-mini-img" src="./icon-192.png" alt="史1" /></span>
         <div class="brand-mini-stack">
           <span class="brand-mini-text">強攻初一中史上考</span>
           <span class="brand-mini-sub">九州史殿・封侯征途</span>
@@ -1862,7 +1948,8 @@ body {
 
   <!-- 核心模組（私隱加固版：零學生名單、零密碼、零正式題庫，全部經雲端驗證後動態載入） -->
   <script>
-/* ===== js/config.js ===== */
+
+/* ===== js\config.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 by YK CHO
  * 系統設定檔（私隱加固版：前端零學生名單、零電郵、零老師密碼、零正式題庫）
@@ -1870,8 +1957,10 @@ body {
  */
 window.APP_CONFIG = {
   appName: "強心法 之 強攻初一中史上考",
+  shortName: "中一中史",
   author: "by YK CHO",
-  version: "2.0.0-secure",
+  version: "2.1.0-secure",
+  brandIconDataUrl: "data:image/jpeg;base64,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",
 
   // 中史專屬高私隱安全雲端後端（關閉公開名單介面，所有存取均須 Token 驗證）
   defaultCloudApiUrl: "https://script.google.com/macros/s/AKfycbw0AvFMa5H8JDFjA1xxvsTa6rdfGYTFJLzPK_nLjPExX5ann8514u-oV4VyxTGfTS08/exec",
@@ -1999,7 +2088,7 @@ window.APP_CONFIG = {
 };
 
 
-/* ===== js/study_tools.js ===== */
+/* ===== js\study_tools.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 — 四大歷史征途「五合一中史溫習寶典」資料庫
  * 包含：歷史時序脈絡圖、核心概念圖、史實比較分析表、重要人物與制度速記、必背史詞＆翻卡自測
@@ -2573,7 +2662,7 @@ window.STUDY_TOOLS = {
 };
 
 
-/* ===== js/grading.js ===== */
+/* ===== js\grading.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 — 智能批改、繁簡異體通吃、防重隨機抽題、100分會盟大考與60秒烽火快答引擎
  */
@@ -3171,7 +3260,7 @@ window.GRADING_ENGINE = (function () {
 })();
 
 
-/* ===== js/storage.js ===== */
+/* ===== js\storage.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 — 高私隱記憶體會話儲存、後端驗證 API、
  * 封侯爵位、十二件鎮國文物珍藏閣、九州四關三星通關與暱稱排行榜引擎
@@ -3688,6 +3777,219 @@ window.STORAGE = (function () {
     });
   }
 
+  // ---- 老師／超級管理員專用：全實名無屏蔽「太史青史榜＆班際榜」與「鎮國文物閣學生得獎情況」 ----
+  function getAdminStudentStats() {
+    if (mem.role !== "super_admin" && mem.role !== "teacher") return [];
+    const lessonIds = window.APP_CONFIG.lessons.map(l => l.id);
+    const stuMap = {};
+
+    mem.students.forEach(s => {
+      const y = normalizeYear(s.year);
+      const cls = String(s.className || "").trim().toUpperCase();
+      const no = String(s.classNo || "").trim();
+      const k = `${y}|${cls}|${no}`;
+      stuMap[k] = {
+        key: k,
+        year: y,
+        className: cls,
+        classNo: no,
+        name: String(s.name || "").trim(),
+        nickname: String(s.nickname || "").trim(),
+        email: String(s.email || "").trim().toLowerCase(),
+        records: []
+      };
+    });
+
+    mem.records.forEach(r => {
+      if (r.role !== "student") return;
+      const y = normalizeYear(r.year);
+      const cls = String(r.className || "").trim().toUpperCase();
+      const no = String(r.classNo || "").trim();
+      const k = `${y}|${cls}|${no}`;
+      if (!stuMap[k]) {
+        stuMap[k] = {
+          key: k,
+          year: y,
+          className: cls,
+          classNo: no,
+          name: String(r.name || "").trim() || `${cls}(${no})`,
+          nickname: "",
+          email: String(r.email || "").trim().toLowerCase(),
+          records: []
+        };
+      }
+      stuMap[k].records.push(r);
+    });
+
+    return Object.values(stuMap).map(stu => {
+      const validRecs = stu.records.filter(r =>
+        !(r.lessonId === "blitz_60" && (Number(r.percentage || 0) < 70 || Number(r.score || 0) < 3))
+      );
+      const xp = calcTotalXp(validRecs);
+      const rk = getRankInfo(xp).current;
+      let totalStars = 0;
+      lessonIds.forEach(lid => {
+        totalStars += getChapterStars(validRecs, lid).stars;
+      });
+      let bestExamScore = 0;
+      let bestBlitzScore = 0;
+      let bestBlitzPct = 0;
+      let bestBlitzStreak = 0;
+      validRecs.forEach(r => {
+        if (r.lessonId === "cross_exam" && Number(r.score || 0) > bestExamScore) {
+          bestExamScore = Number(r.score || 0);
+        }
+        if (r.lessonId === "blitz_60" && Number(r.score || 0) > bestBlitzScore) {
+          bestBlitzScore = Number(r.score || 0);
+          bestBlitzPct = Number(r.percentage || 0);
+          bestBlitzStreak = Number(r.maxStreak || 0);
+        }
+      });
+      const badges = computeBadges(validRecs);
+      const unlockedBadges = badges.filter(b => b.unlocked);
+      return {
+        key: stu.key,
+        year: stu.year,
+        className: stu.className,
+        classNo: stu.classNo,
+        name: stu.name,
+        fullName: stu.name,
+        nickname: stu.nickname,
+        email: stu.email,
+        xp,
+        totalStars,
+        attempts: validRecs.length,
+        bestExamScore,
+        bestBlitzScore,
+        bestBlitzPct,
+        bestBlitzStreak,
+        rankTitle: rk.title,
+        rankIcon: rk.icon,
+        badges,
+        unlockedBadges,
+        unlockedCount: unlockedBadges.length
+      };
+    });
+  }
+
+  function getAdminLeaderboards(classFilter = "all") {
+    if (mem.role !== "super_admin" && mem.role !== "teacher") {
+      return { all: [], class: [], exam: [], blitz: [] };
+    }
+    const allStats = getAdminStudentStats();
+    const filtered = classFilter && classFilter !== "all"
+      ? allStats.filter(s => s.className === classFilter)
+      : allStats;
+
+    const allBoard = filtered
+      .filter(s => s.xp > 0)
+      .sort((a, b) => b.xp - a.xp || b.totalStars - a.totalStars || b.unlockedCount - a.unlockedCount);
+    const examBoard = filtered
+      .filter(s => s.bestExamScore > 0)
+      .sort((a, b) => b.bestExamScore - a.bestExamScore || b.xp - a.xp);
+    const blitzBoard = filtered
+      .filter(s => s.bestBlitzScore > 0)
+      .sort((a, b) => b.bestBlitzScore - a.bestBlitzScore || b.bestBlitzStreak - a.bestBlitzStreak || b.xp - a.xp);
+
+    const byClass = {};
+    allStats.forEach(s => {
+      if (!s.className) return;
+      if (!byClass[s.className]) {
+        byClass[s.className] = {
+          className: s.className,
+          totalStudents: 0,
+          activeStudents: 0,
+          totalXp: 0,
+          totalStars: 0,
+          totalBadges: 0,
+          rankedMembers: []
+        };
+      }
+      byClass[s.className].totalStudents += 1;
+      byClass[s.className].totalBadges += s.unlockedCount;
+      if (s.xp > 0) {
+        byClass[s.className].activeStudents += 1;
+        byClass[s.className].totalXp += s.xp;
+        byClass[s.className].totalStars += s.totalStars;
+        byClass[s.className].rankedMembers.push(s);
+      }
+    });
+
+    const classBoard = Object.values(byClass).map(c => {
+      c.rankedMembers.sort((a, b) => b.xp - a.xp || b.totalStars - a.totalStars);
+      return {
+        className: c.className,
+        totalStudents: c.totalStudents,
+        activeStudents: c.activeStudents,
+        participationPct: c.totalStudents ? Math.round((c.activeStudents / c.totalStudents) * 100) : 0,
+        totalXp: c.totalXp,
+        totalStars: c.totalStars,
+        totalBadges: c.totalBadges,
+        avgXpPerStudent: c.activeStudents ? Math.round(c.totalXp / c.activeStudents) : 0,
+        topStudent: c.rankedMembers[0] || null,
+        topStudents: c.rankedMembers.slice(0, 3)
+      };
+    }).sort((a, b) => b.totalXp - a.totalXp || a.className.localeCompare(b.className));
+
+    return { all: allBoard, class: classBoard, exam: examBoard, blitz: blitzBoard };
+  }
+
+  function getAdminBadgeReport(classFilter = "all") {
+    if (mem.role !== "super_admin" && mem.role !== "teacher") {
+      return { students: [], badgeSummaries: [] };
+    }
+    const allStats = getAdminStudentStats();
+    const students = (classFilter && classFilter !== "all"
+      ? allStats.filter(s => s.className === classFilter)
+      : allStats
+    ).slice().sort((a, b) =>
+      b.unlockedCount - a.unlockedCount ||
+      b.xp - a.xp ||
+      a.className.localeCompare(b.className) ||
+      Number(a.classNo || 0) - Number(b.classNo || 0)
+    );
+
+    const badgeSummaries = window.APP_CONFIG.badges.map(b => {
+      const winners = students.filter(s => s.unlockedBadges.some(ub => ub.id === b.id));
+      return {
+        ...b,
+        winnersCount: winners.length,
+        winnersPct: students.length ? Math.round((winners.length / students.length) * 100) : 0,
+        winners
+      };
+    });
+
+    return { students, badgeSummaries };
+  }
+
+  function exportAdminLeaderboardCSV(rows, scopeLabel = "青史功勳榜") {
+    const headers = ["名次", "學年", "班別", "班號", "學生全名", "榜上暱稱", "封侯爵位", "戰功積分(XP)", "九州星數", "已藏鎮國文物數", "有效場數", "會盟100分最高", "烽火60秒最高題數"];
+    const lines = [headers.map(csvEscape).join(",")];
+    (rows || []).forEach((r, idx) => {
+      lines.push([
+        idx + 1, r.year || "-", r.className || "-", r.classNo || "-",
+        r.fullName || r.name || "", r.nickname || "", r.rankTitle || "",
+        r.xp || 0, `${r.totalStars || 0}/12`, `${r.unlockedCount || 0}/12`,
+        r.attempts || 0, r.bestExamScore || 0, r.bestBlitzScore || 0
+      ].map(csvEscape).join(","));
+    });
+    downloadBlob("\uFEFF" + lines.join("\r\n"), `強攻初一中史_全實名${scopeLabel}_${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8;");
+  }
+
+  function exportAdminBadgesCSV(studentAwards) {
+    const headers = ["學年", "班別", "班號", "學生全名", "榜上暱稱", "封侯爵位", "戰功積分(XP)", "九州星數", "已藏文物數", "已獲鎮國文物明細"];
+    const lines = [headers.map(csvEscape).join(",")];
+    (studentAwards || []).forEach(s => {
+      const names = (s.unlockedBadges || []).map(b => b.name).join("、");
+      lines.push([
+        s.year || "-", s.className || "-", s.classNo || "-",
+        s.fullName || s.name || "", s.nickname || "", s.rankTitle || "",
+        s.xp || 0, `${s.totalStars || 0}/12`, `${s.unlockedCount || 0}/12`, names || "（尚未開鎖）"
+      ].map(csvEscape).join(","));
+    });
+    downloadBlob("\uFEFF" + lines.join("\r\n"), `強攻初一中史_鎮國文物得獎名單_${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8;");
+  }
+
   // ---- CSV / TXT 匯出（僅老師後台呼叫） ----
   function downloadBlob(content, filename, mimeType) {
     const blob = new Blob([content], { type: mimeType });
@@ -3754,12 +4056,13 @@ window.STORAGE = (function () {
     getRecords, addRecord, deleteRecord, isRecordSuspicious,
     calcRecordXp, calcTotalXp, getRankInfo, getChapterStars, getDailyMissions, computeBadges,
     getLeaderboard, getClassLeaderboard,
+    getAdminLeaderboards, getAdminBadgeReport, exportAdminLeaderboardCSV, exportAdminBadgesCSV,
     syncFromCloud, changeAdminPin, exportRecordsCSV, exportRecordsTXT
   };
 })();
 
 
-/* ===== js/poster.js ===== */
+/* ===== js\poster.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 — IG Story (1080 × 1920) 三款高清榮譽圖卡生成器
  * 支援：
@@ -4345,7 +4648,7 @@ window.POSTER_ENGINE = (function () {
 })();
 
 
-/* ===== js/app.js ===== */
+/* ===== js\app.js ===== */
 /**
  * 強心法 之 強攻初一中史上考 by YK CHO — 主程式控制器
  * 專屬特色：朱砂青銅九州史殿風、私隱遮罩登入（只顯 XX心）、首頁雙主卡＋低調「老師管理後台」小鈕、
@@ -4369,9 +4672,27 @@ window.POSTER_ENGINE = (function () {
     blitz: null,
     guestRecords: [], // 訪客當次試玩紀錄（只存記憶體、不寫入後台，方便訪客生成「訪客試玩版」IG 皇榜）
 
-    teacherTab: "records", // records | students | teachers | settings
+    teacherTab: "records", // records | leaderboard | badges | students | teachers | settings
+    teacherLbScope: "all", // all | class | exam | blitz
+    teacherLbClass: "all",
+    teacherLbQuery: "",
+    teacherBadgeClass: "all",
+    teacherBadgeStatus: "all", // all | earned | six_plus | full | zero
+    teacherBadgeFilterId: "all",
+    teacherBadgeQuery: "",
     filters: { role: "all", year: "all", className: "all", lessonId: "all", query: "" }
   };
+
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  const topBrandIconImg = document.getElementById("topBrandIconImg");
+  if (topBrandIconImg && window.APP_CONFIG.brandIconDataUrl) {
+    topBrandIconImg.src = window.APP_CONFIG.brandIconDataUrl;
+  }
 
   let timerInterval = null;
   let blitzReadTimer = null;
@@ -4617,13 +4938,57 @@ window.POSTER_ENGINE = (function () {
   }
 
   // =========================================================================
+  // 📱 手機／平板「加到主畫面」引導（顯示「史1」圖案與「中一中史」名稱）
+  // =========================================================================
+  async function openAddToHomeGuide() {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          showToast("✅ 已將「中一中史」加到主畫面！");
+          return;
+        }
+      } catch (e) {}
+    }
+    const iconSrc = window.APP_CONFIG.brandIconDataUrl || "./icon-192.png";
+    showModal({
+      icon: "📱",
+      title: "將「中一中史」加到手機／平板主畫面",
+      bodyHtml: `
+        <div class="a2hs-preview-box">
+          <img class="a2hs-preview-icon" src="${esc(iconSrc)}" alt="史1 圖示預覽" />
+          <div class="a2hs-preview-label">中一中史</div>
+        </div>
+        <div style="text-align:left;font-size:13.8px;line-height:1.7;color:var(--ink);">
+          <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+            <strong>🍎 iPhone / iPad（Safari）：</strong><br/>
+            1. 點擊瀏覽器底部（或頂部）的 <strong>「分享」按鈕 ⬆️</strong>。<br/>
+            2. 向下滑並點選 <strong>「加入主畫面」</strong>，確認名稱為 <strong>「中一中史」</strong> 再按「新增」即可！
+          </div>
+          <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
+            <strong>🤖 Android 手機／平板（Chrome）：</strong><br/>
+            1. 點擊右上角 <strong>「⋮」選單</strong>。<br/>
+            2. 點選 <strong>「加到主畫面」</strong>（或「安裝應用程式」），桌面即會出現「史1」圖示及 <strong>「中一中史」</strong>！
+          </div>
+        </div>
+      `,
+      actions: [{ label: "知道了", className: "btn btn-gold" }]
+    });
+  }
+
+  // =========================================================================
   // 第 1 層：朱砂青銅首頁（只設「學生」「訪客」兩大主格＋下方低調「老師管理後台」小鈕）
   // =========================================================================
   function renderHome() {
+    const brandIconSrc = window.APP_CONFIG.brandIconDataUrl || "./icon-192.png";
     root.innerHTML = `
       <div class="home-wrap">
         <section class="home-hero">
-          <div class="seal-large">史</div>
+          <div class="seal-large">
+            <img class="seal-large-img" src="${esc(brandIconSrc)}" alt="史1 中一中史" />
+          </div>
           <div class="home-kicker">🏺 中一中史上學期期考 ・ 課本第 1 至 51 頁專屬特訓殿堂</div>
           <h1 class="home-title">強心法 <span class="accent">之</span> 強攻初一中史上考</h1>
           <div class="home-author">by YK CHO</div>
@@ -4657,6 +5022,7 @@ window.POSTER_ENGINE = (function () {
           </div>
 
           <div class="home-teacher-footer">
+            <button id="btnAddToHome" class="btn-teacher-subtle">📱 加到主畫面（中一中史）</button>
             <button id="btnRoleTeacher" class="btn-teacher-subtle">🔐 老師管理後台</button>
           </div>
         </section>
@@ -4664,6 +5030,7 @@ window.POSTER_ENGINE = (function () {
     `;
 
     document.getElementById("btnRoleStudent").onclick = () => navigate("student_login");
+    document.getElementById("btnAddToHome").onclick = () => openAddToHomeGuide();
     document.getElementById("btnRoleTeacher").onclick = () => navigate("teacher_gate");
     document.getElementById("btnRoleGuest").onclick = async () => {
       const btn = document.getElementById("btnRoleGuest");
@@ -4928,14 +5295,14 @@ window.POSTER_ENGINE = (function () {
           <div class="role-card teacher-card" id="btnSuperAdmin" style="text-align:left;cursor:pointer;">
             <span class="role-emoji">👑</span>
             <h3 class="role-name">超級管理員</h3>
-            <p class="role-desc" style="margin-bottom:12px;">須輸入後端加密管理密碼：檢視全級成績、匯出 CSV/TXT、管理名單／暱稱、刪除異常紀錄與授權一般老師。</p>
+            <p class="role-desc" style="margin-bottom:12px;">須輸入後端加密管理密碼：全實名檢視「太史青史榜＆班際榜」、「鎮國文物閣」學生得獎情況、全級成績報表、管理名單與授權一般老師。</p>
             <span class="btn btn-gold btn-sm btn-block">🔐 輸入密碼進入後台 ➔</span>
           </div>
 
           <div class="role-card teacher-card" style="text-align:left;cursor:default;">
             <span class="role-emoji">📋</span>
             <h3 class="role-name">一般老師（Viewer）</h3>
-            <p class="role-desc" style="margin-bottom:10px;">經超級管理員登記電郵後，由雲端驗證進入檢視各班成績與匯出報表（不設刪除或修改系統權限）。</p>
+            <p class="role-desc" style="margin-bottom:10px;">經超級管理員登記電郵後，由雲端驗證進入全實名檢視各班成績、太史青史榜＆班際榜、鎮國文物閣得獎情況及匯出報表。</p>
             <div class="form-group" style="margin-bottom:8px;">
               <input id="teacherEmailInput" type="email" class="form-input" placeholder="輸入已登記的老師電郵" style="padding:8px 10px;font-size:14px;" />
             </div>
@@ -7019,12 +7386,302 @@ window.POSTER_ENGINE = (function () {
           `}
         </div>
       `;
+    } else if (state.teacherTab === "leaderboard") {
+      const classes = [...new Set(students.map(s => s.className).concat(allRecords.map(r => r.className).filter(Boolean)))].sort();
+      const adminBoards = window.STORAGE.getAdminLeaderboards(state.teacherLbClass);
+      const scopeLabels = { all: "青史功勳榜", class: "諸侯班際榜", exam: "會盟100分榜", blitz: "烽火60秒榜" };
+
+      if (state.teacherLbScope === "class") {
+        const classList = adminBoards.class || [];
+        const maxClassXp = classList.length ? Math.max(1, classList[0].totalXp) : 1;
+        tabContent = `
+          <div class="admin-realname-banner">
+            <span>🔓 <strong>${isSuper ? "超級管理員" : "老師"}全實名檢視模式：</strong>不設任何遮罩或屏蔽，直接展示各班大將全名、班別、班號及自訂暱稱。</span>
+          </div>
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h3 class="page-title" style="font-size:20px;">🚩 班際諸侯爭霸榜（全實名・老師後台專覽）</h3>
+                <p class="page-subtitle">一目了然掌握各班總戰功、參戰率、累計星數、鎮國文物總數及各班前三大將真實姓名。</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-soft tlb-scope-btn" data-tscope="all">青史功勳榜</button>
+                <button class="btn btn-sm btn-gold tlb-scope-btn" data-tscope="class">🚩 諸侯班際榜</button>
+                <button class="btn btn-sm btn-soft tlb-scope-btn" data-tscope="exam">💯 會盟100分榜</button>
+                <button class="btn btn-sm btn-soft tlb-scope-btn" data-tscope="blitz">🔥 烽火60秒榜</button>
+              </div>
+            </div>
+
+            ${classList.length === 0 ? `<p style="text-align:center;color:var(--ink-muted);padding:26px 0;">目前尚未有學生班別戰績資料。</p>` : `
+              ${classList.map((c, idx) => {
+                const medal = idx === 0 ? "👑 霸主諸侯" : idx === 1 ? "🥈 亞軍強邦" : idx === 2 ? "🥉 季軍名藩" : `第 ${idx + 1} 名`;
+                const barW = c.totalXp > 0 ? Math.max(8, Math.round((c.totalXp / maxClassXp) * 100)) : 0;
+                return `
+                  <div class="class-war-card">
+                    <div class="class-war-head">
+                      <span style="font-size:17px;color:var(--cinnabar-900);">${medal} ｜ ${esc(c.className)} 班</span>
+                      <span style="font-size:18px;color:var(--bronze);">${c.totalXp} 總戰功</span>
+                    </div>
+                    <div class="class-war-track"><div class="class-war-fill" style="width:${barW}%;"></div></div>
+                    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-muted);margin-top:8px;">
+                      <span>👥 參戰人數：<strong>${c.activeStudents} / ${c.totalStudents} 人</strong>（${c.participationPct}%）｜ ⭐ ${c.totalStars} 星 ｜ 🏺 ${c.totalBadges} 件文物 ｜ 人均 ${c.avgXpPerStudent} 戰功</span>
+                    </div>
+                    ${c.topStudents && c.topStudents.length ? `
+                      <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:13px;color:var(--ink);">
+                        <strong>⚔️ 本班前三大將（全實名）：</strong>
+                        ${c.topStudents.map((s, si) => `
+                          <span class="award-chip" style="margin-right:6px;">
+                            ${si === 0 ? "🥇" : si === 1 ? "🥈" : "🥉"} ${esc(s.fullName)} (${esc(s.className)} ${esc(s.classNo)}號${s.nickname ? `・暱稱:${esc(s.nickname)}` : ""}) — ${s.xp} XP
+                          </span>
+                        `).join("")}
+                      </div>
+                    ` : `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-muted);">尚無同學入榜</div>`}
+                  </div>
+                `;
+              }).join("")}
+            `}
+          </div>
+        `;
+      } else {
+        const rawList = adminBoards[state.teacherLbScope] || [];
+        const q = (state.teacherLbQuery || "").trim().toLowerCase();
+        const list = q
+          ? rawList.filter(r => `${r.fullName} ${r.nickname} ${r.className} ${r.classNo}`.toLowerCase().includes(q))
+          : rawList;
+        const top3 = list.slice(0, 3);
+        const scoreDisplay = (row) => state.teacherLbScope === "exam"
+          ? `${row.bestExamScore} / 100 分`
+          : state.teacherLbScope === "blitz"
+            ? `${row.bestBlitzScore} 題（${row.bestBlitzPct}%）`
+            : `${row.xp} 戰功`;
+
+        tabContent = `
+          <div class="admin-realname-banner">
+            <span>🔓 <strong>${isSuper ? "超級管理員" : "老師"}全實名檢視模式：</strong>不設任何屏蔽，完整展示學生真實全名、班別、班號（及學生於公開榜自訂之暱稱以供核對）。</span>
+            <button id="btnExportAdminLbCSV" class="btn btn-jade btn-sm">📥 匯出全實名${esc(scopeLabels[state.teacherLbScope] || "榜單")} CSV</button>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h3 class="page-title" style="font-size:20px;">📜 太史青史功勳榜（全實名無屏蔽・共 ${list.length} 人入榜）</h3>
+                <p class="page-subtitle">支援按班別或姓名搜尋，方便老師即時點名表揚及頒發期考獎勵。</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-sm ${state.teacherLbScope === "all" ? "btn-gold" : "btn-soft"} tlb-scope-btn" data-tscope="all">青史功勳榜</button>
+                <button class="btn btn-sm btn-soft tlb-scope-btn" data-tscope="class">🚩 諸侯班際榜</button>
+                <button class="btn btn-sm ${state.teacherLbScope === "exam" ? "btn-gold" : "btn-soft"} tlb-scope-btn" data-tscope="exam">💯 會盟100分榜</button>
+                <button class="btn btn-sm ${state.teacherLbScope === "blitz" ? "btn-gold" : "btn-soft"} tlb-scope-btn" data-tscope="blitz">🔥 烽火60秒榜</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <select id="fltTlbClass" class="form-select">
+                <option value="all">全部班別（全級排名）</option>
+                ${classes.map(c => `<option value="${esc(c)}" ${state.teacherLbClass === c ? "selected" : ""}>只看 ${esc(c)} 班</option>`).join("")}
+              </select>
+              <input id="fltTlbQuery" type="text" class="form-input" placeholder="搜尋學生全名／班號／暱稱…" value="${esc(state.teacherLbQuery)}" />
+            </div>
+
+            ${list.length === 0 ? `<p style="text-align:center;color:var(--ink-muted);padding:26px 0;">目前未有符合條件的入榜紀錄。</p>` : `
+              ${top3.length >= 1 ? `
+                <div class="podium-grid">
+                  ${[1, 0, 2].map(idx => {
+                    const r = top3[idx];
+                    if (!r) return `<div></div>`;
+                    const cls = idx === 0 ? "gold" : idx === 1 ? "silver" : "bronze";
+                    const medal = idx === 0 ? "👑 護國大將軍（榜首）" : idx === 1 ? "🥈 尚書右丞相（榜眼）" : "🥉 鎮國大太尉（探花）";
+                    return `
+                      <div class="podium-card ${cls}">
+                        <div class="podium-medal">${medal}</div>
+                        <div class="podium-name">${esc(r.fullName)}</div>
+                        <div class="podium-meta">${esc(r.className)}（${esc(r.classNo)}號）${r.nickname ? ` ・ 🏷️ ${esc(r.nickname)}` : ""}</div>
+                        <div class="podium-meta">${r.rankIcon} ${esc(r.rankTitle)}</div>
+                        <div class="podium-score">${scoreDisplay(r)}</div>
+                        <div class="podium-meta">⭐ ${r.totalStars}/12 星 ・ 🏺 ${r.unlockedCount}/12 文物 ・ 完成 ${r.attempts} 場</div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : ""}
+
+              <div>
+                ${list.map((row, i) => {
+                  const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+                  return `
+                    <div class="rank-row">
+                      <div class="rank-medal">${medal}</div>
+                      <div class="rank-info">
+                        <div class="rank-name">
+                          <strong>${esc(row.fullName)}</strong>
+                          <span class="tag">${esc(row.className)}(${esc(row.classNo)}號)</span>
+                          ${row.nickname ? `<span class="tag tag-jade">🏷️ ${esc(row.nickname)}</span>` : ""}
+                          <span class="tag tag-gold">${row.rankIcon} ${esc(row.rankTitle)}</span>
+                        </div>
+                        <div class="rank-sub">
+                          ⭐ ${row.totalStars}/12 星 ・ 🏺 ${row.unlockedCount}/12 件文物 ・ 有效 ${row.attempts} 場
+                          ${row.bestExamScore ? ` ・ 💯 會盟 ${row.bestExamScore} 分` : ""}
+                          ${row.bestBlitzScore ? ` ・ 🔥 烽火 ${row.bestBlitzScore} 題（連勝 ${row.bestBlitzStreak}）` : ""}
+                        </div>
+                      </div>
+                      <div class="rank-xp">${scoreDisplay(row)}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+    } else if (state.teacherTab === "badges") {
+      const classes = [...new Set(students.map(s => s.className).concat(allRecords.map(r => r.className).filter(Boolean)))].sort();
+      const report = window.STORAGE.getAdminBadgeReport(state.teacherBadgeClass);
+      const q = (state.teacherBadgeQuery || "").trim().toLowerCase();
+
+      const filteredAwards = report.students.filter(s => {
+        if (state.teacherBadgeFilterId !== "all" && !s.unlockedBadges.some(b => b.id === state.teacherBadgeFilterId)) return false;
+        if (state.teacherBadgeStatus === "earned" && s.unlockedCount < 1) return false;
+        if (state.teacherBadgeStatus === "six_plus" && s.unlockedCount < 6) return false;
+        if (state.teacherBadgeStatus === "full" && s.unlockedCount < 12) return false;
+        if (state.teacherBadgeStatus === "zero" && s.unlockedCount > 0) return false;
+        if (q) {
+          const hay = `${s.fullName} ${s.nickname} ${s.className} ${s.classNo} ${s.unlockedBadges.map(b => b.name).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const earnedStudentsCnt = report.students.filter(s => s.unlockedCount > 0).length;
+      const totalUnlockedCnt = report.students.reduce((sum, s) => sum + s.unlockedCount, 0);
+      const fullSetCnt = report.students.filter(s => s.unlockedCount >= window.APP_CONFIG.badges.length).length;
+      const activeBadgeObj = state.teacherBadgeFilterId !== "all"
+        ? report.badgeSummaries.find(b => b.id === state.teacherBadgeFilterId)
+        : null;
+
+      tabContent = `
+        <div class="admin-realname-banner">
+          <span>🔓 <strong>${isSuper ? "超級管理員" : "老師"}全實名文物得獎檢視：</strong>不設任何屏蔽，即時查閱全級／各班同學收集「十二件鎮國文物」的得獎名單（點擊任一件文物可篩選得獎學生）。</span>
+          <button id="btnExportAdminBadgesCSV" class="btn btn-jade btn-sm">📥 匯出全實名得獎名單 CSV</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">目前範圍學生數</div><div class="stat-value">${report.students.length}</div></div>
+          <div class="stat-card"><div class="stat-label">已獲文物學生</div><div class="stat-value" style="color:var(--jade);">${earnedStudentsCnt} 人</div></div>
+          <div class="stat-card"><div class="stat-label">累計頒發文物總數</div><div class="stat-value" style="color:var(--bronze);">${totalUnlockedCnt} 件</div></div>
+          <div class="stat-card"><div class="stat-label">全套 12 件制霸</div><div class="stat-value" style="color:var(--cinnabar-700);">${fullSetCnt} 人</div></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="page-title" style="font-size:20px;">🏺 十二件鎮國文物・全級得獎分佈（點擊文物篩選得獎學生）</h3>
+              <p class="page-subtitle">
+                ${activeBadgeObj
+                  ? `🎯 正篩選獲得「${activeBadgeObj.icon} ${esc(activeBadgeObj.name)}」之同學（共 ${activeBadgeObj.winnersCount} 人）`
+                  : "點擊下方任意鎮國文物卡片，即可於下方一覽表即時篩出該獎項之全部得獎同學。"}
+              </p>
+            </div>
+            ${activeBadgeObj ? `<button id="btnClearBadgeFilter" class="btn btn-outline btn-sm">✕ 取消文物篩選</button>` : ""}
+          </div>
+
+          <div class="artifact-grid">
+            ${report.badgeSummaries.map(b => {
+              const isSel = state.teacherBadgeFilterId === b.id;
+              return `
+                <div class="artifact-card clickable ${b.winnersCount > 0 ? "unlocked" : "locked"} ${isSel ? "selected-filter" : ""}" data-badge-filter="${esc(b.id)}">
+                  <span class="artifact-era">${esc(b.era)}</span>
+                  <div class="artifact-icon">${b.icon}</div>
+                  <div class="artifact-name">${esc(b.name)}</div>
+                  <div class="artifact-desc">${esc(b.desc)}</div>
+                  <div style="margin-top:8px;">
+                    <span class="tag ${b.winnersCount > 0 ? "tag-gold" : ""}">🏅 ${b.winnersCount} 人獲得 (${b.winnersPct}%)</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="page-title" style="font-size:20px;">🎓 學生鎮國文物得獎明細（全實名・顯示 ${filteredAwards.length} 人）</h3>
+              <p class="page-subtitle">按已收藏鎮國文物件數及戰功積分由高至低排列；點擊「查看文物閣」可檢視該生全部 12 件文物收藏詳情。</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select id="fltBadgeClass" class="form-select">
+              <option value="all">全部班別</option>
+              ${classes.map(c => `<option value="${esc(c)}" ${state.teacherBadgeClass === c ? "selected" : ""}>只看 ${esc(c)} 班</option>`).join("")}
+            </select>
+            <select id="fltBadgeStatus" class="form-select">
+              <option value="all" ${state.teacherBadgeStatus === "all" ? "selected" : ""}>全部學生</option>
+              <option value="earned" ${state.teacherBadgeStatus === "earned" ? "selected" : ""}>已有得獎（≥ 1 件文物）</option>
+              <option value="six_plus" ${state.teacherBadgeStatus === "six_plus" ? "selected" : ""}>文物達人（≥ 6 件文物）</option>
+              <option value="full" ${state.teacherBadgeStatus === "full" ? "selected" : ""}>全套集齊（12 / 12 件）</option>
+              <option value="zero" ${state.teacherBadgeStatus === "zero" ? "selected" : ""}>尚未開鎖（0 件）</option>
+            </select>
+            <input id="fltBadgeQuery" type="text" class="form-input" placeholder="搜尋學生全名／班號／暱稱／文物名稱…" value="${esc(state.teacherBadgeQuery)}" />
+          </div>
+
+          ${filteredAwards.length === 0 ? `<p style="text-align:center;color:var(--ink-muted);padding:26px 0;">目前未有符合條件的學生得獎資料。</p>` : `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>班別(班號)</th>
+                    <th>學生全名</th>
+                    <th>爵位與戰功</th>
+                    <th>星數</th>
+                    <th>已藏文物</th>
+                    <th>已獲鎮國文物明細</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredAwards.map(s => `
+                    <tr>
+                      <td><span class="tag">${esc(s.className)}(${esc(s.classNo)})</span></td>
+                      <td>
+                        <strong>${esc(s.fullName)}</strong>
+                        ${s.nickname ? `<br/><span class="tag tag-jade" style="margin-top:3px;">🏷️ ${esc(s.nickname)}</span>` : ""}
+                      </td>
+                      <td>
+                        <span class="tag tag-gold">${s.rankIcon} ${esc(s.rankTitle)}</span><br/>
+                        <span style="font-size:12px;color:var(--ink-muted);">${s.xp} XP・${s.attempts} 場</span>
+                      </td>
+                      <td><strong>⭐ ${s.totalStars}/12</strong></td>
+                      <td>
+                        <strong style="font-size:15px;color:${s.unlockedCount >= 6 ? "var(--jade)" : s.unlockedCount > 0 ? "var(--bronze)" : "var(--ink-muted)"};">
+                          🏺 ${s.unlockedCount} / 12
+                        </strong>
+                      </td>
+                      <td>
+                        ${s.unlockedBadges.length > 0 ? `
+                          <div class="award-chip-list">
+                            ${s.unlockedBadges.map(b => `<span class="award-chip">${b.icon} ${esc(b.name)}</span>`).join("")}
+                          </div>
+                        ` : `<span style="font-size:12.5px;color:var(--ink-muted);">尚未開鎖</span>`}
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <button class="btn btn-soft btn-sm view-stu-badges-btn" data-skey="${esc(s.key)}">查看文物閣</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
     } else if (state.teacherTab === "students") {
       tabContent = `
         <div class="card">
           <h3 class="page-title" style="font-size:20px;margin-bottom:6px;">🎓 中一學生名單管理（現有 ${students.length} 位）</h3>
-          <p class="page-subtitle" style="margin-bottom:14px;">已預載 2026-2027 全級 1H、1M、1S、1T 共 138 位同學；登入頁自動以私隱遮罩（如 XX心）呈現，管理後台則可供老師檢視全名與密碼核對。</p>
+          <p class="page-subtitle" style="margin-bottom:14px;">已預載 2026-2027 全級 1H、1M、1S、1T 同學；登入頁自動以私隱遮罩（如 XX心）呈現，管理後台則可供老師檢視全名與密碼核對。</p>
 
+          ${isSuper ? `
           <div class="form-row-2" style="gap:16px;margin-bottom:18px;">
             <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px;">
               <h4 style="margin:0 0 10px;">➕ 單筆新增學生</h4>
@@ -7047,6 +7704,7 @@ window.POSTER_ENGINE = (function () {
               <button id="btnBulkImportStudents" class="btn btn-jade btn-sm" style="margin-top:8px;">一鍵批量匯入</button>
             </div>
           </div>
+          ` : ""}
 
           <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
             <table class="data-table">
@@ -7134,6 +7792,8 @@ window.POSTER_ENGINE = (function () {
 
       <div class="tabs">
         <button class="tab-btn ${state.teacherTab === "records" ? "active" : ""}" data-ttab="records">📊 成績與紀錄</button>
+        <button class="tab-btn ${state.teacherTab === "leaderboard" ? "active" : ""}" data-ttab="leaderboard">📜 太史青史榜＆班際榜</button>
+        <button class="tab-btn ${state.teacherTab === "badges" ? "active" : ""}" data-ttab="badges">🏺 鎮國文物閣（學生得獎）</button>
         <button class="tab-btn ${state.teacherTab === "students" ? "active" : ""}" data-ttab="students">🎓 學生名單 (${students.length})</button>
         ${isSuper ? `<button class="tab-btn ${state.teacherTab === "teachers" ? "active" : ""}" data-ttab="teachers">👩‍🏫 一般老師 (${teachers.length})</button>` : ""}
         ${isSuper ? `<button class="tab-btn ${state.teacherTab === "settings" ? "active" : ""}" data-ttab="settings">⚙️ 雲端與設定</button>` : ""}
@@ -7187,8 +7847,102 @@ window.POSTER_ENGINE = (function () {
         };
       });
     }
+    if (state.teacherTab === "leaderboard") {
+      root.querySelectorAll(".tlb-scope-btn").forEach(btn => {
+        btn.onclick = () => { state.teacherLbScope = btn.dataset.tscope; render(); };
+      });
+      const clsSel = document.getElementById("fltTlbClass");
+      if (clsSel) clsSel.onchange = e => { state.teacherLbClass = e.target.value; render(); };
+      const qInp = document.getElementById("fltTlbQuery");
+      if (qInp) qInp.oninput = e => {
+        const pos = e.target.selectionStart;
+        state.teacherLbQuery = e.target.value;
+        render();
+        const el = document.getElementById("fltTlbQuery");
+        if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+      };
+      const expBtn = document.getElementById("btnExportAdminLbCSV");
+      if (expBtn) expBtn.onclick = () => {
+        const boards = window.STORAGE.getAdminLeaderboards(state.teacherLbClass);
+        const q = (state.teacherLbQuery || "").trim().toLowerCase();
+        const raw = boards[state.teacherLbScope] || [];
+        const rows = q ? raw.filter(r => `${r.fullName} ${r.nickname} ${r.className} ${r.classNo}`.toLowerCase().includes(q)) : raw;
+        const labels = { all: "青史功勳榜", exam: "會盟100分榜", blitz: "烽火60秒榜" };
+        window.STORAGE.exportAdminLeaderboardCSV(rows, labels[state.teacherLbScope] || "青史榜");
+        showToast("已匯出全實名排行榜 CSV！");
+      };
+    }
+    if (state.teacherTab === "badges") {
+      const clsSel = document.getElementById("fltBadgeClass");
+      if (clsSel) clsSel.onchange = e => { state.teacherBadgeClass = e.target.value; render(); };
+      const stSel = document.getElementById("fltBadgeStatus");
+      if (stSel) stSel.onchange = e => { state.teacherBadgeStatus = e.target.value; render(); };
+      const qInp = document.getElementById("fltBadgeQuery");
+      if (qInp) qInp.oninput = e => {
+        const pos = e.target.selectionStart;
+        state.teacherBadgeQuery = e.target.value;
+        render();
+        const el = document.getElementById("fltBadgeQuery");
+        if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+      };
+      const clearBtn = document.getElementById("btnClearBadgeFilter");
+      if (clearBtn) clearBtn.onclick = () => { state.teacherBadgeFilterId = "all"; render(); };
+      root.querySelectorAll("[data-badge-filter]").forEach(card => {
+        card.onclick = () => {
+          const bid = card.dataset.badgeFilter;
+          state.teacherBadgeFilterId = (state.teacherBadgeFilterId === bid) ? "all" : bid;
+          render();
+        };
+      });
+      const expBtn = document.getElementById("btnExportAdminBadgesCSV");
+      if (expBtn) expBtn.onclick = () => {
+        const rep = window.STORAGE.getAdminBadgeReport(state.teacherBadgeClass);
+        const q = (state.teacherBadgeQuery || "").trim().toLowerCase();
+        const rows = rep.students.filter(s => {
+          if (state.teacherBadgeFilterId !== "all" && !s.unlockedBadges.some(b => b.id === state.teacherBadgeFilterId)) return false;
+          if (state.teacherBadgeStatus === "earned" && s.unlockedCount < 1) return false;
+          if (state.teacherBadgeStatus === "six_plus" && s.unlockedCount < 6) return false;
+          if (state.teacherBadgeStatus === "full" && s.unlockedCount < 12) return false;
+          if (state.teacherBadgeStatus === "zero" && s.unlockedCount > 0) return false;
+          if (q && !`${s.fullName} ${s.nickname} ${s.className} ${s.classNo} ${s.unlockedBadges.map(b => b.name).join(" ")}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        window.STORAGE.exportAdminBadgesCSV(rows);
+        showToast("已匯出全實名鎮國文物得獎名單 CSV！");
+      };
+      root.querySelectorAll(".view-stu-badges-btn").forEach(btn => {
+        btn.onclick = () => {
+          const rep = window.STORAGE.getAdminBadgeReport("all");
+          const stu = rep.students.find(x => x.key === btn.dataset.skey);
+          if (!stu) return;
+          showModal({
+            icon: "🏺",
+            title: `${stu.fullName}（${stu.className} ${stu.classNo}號）鎮國文物閣`,
+            bodyHtml: `
+              <div style="text-align:center;margin-bottom:12px;">
+                <span class="tag tag-gold">${stu.rankIcon} ${esc(stu.rankTitle)}</span>
+                <span class="tag tag-jade" style="margin-left:6px;">${stu.xp} XP・⭐ ${stu.totalStars}/12 星・🏺 ${stu.unlockedCount}/12 件</span>
+                ${stu.nickname ? `<div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">公開榜自訂暱稱：${esc(stu.nickname)}</div>` : ""}
+              </div>
+              <div style="max-height:380px;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+                ${stu.badges.map(b => `
+                  <div style="padding:10px;border-radius:12px;border:1.5px solid ${b.unlocked ? "var(--bronze-bright)" : "var(--border)"};background:${b.unlocked ? "#fffbeb" : "#f5f5f4"};opacity:${b.unlocked ? "1" : "0.62"};text-align:center;">
+                    <div style="font-size:24px;">${b.icon}</div>
+                    <div style="font-weight:900;font-size:13.5px;color:var(--cinnabar-900);">${esc(b.name)}</div>
+                    <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">${esc(b.desc)}</div>
+                    <div style="margin-top:5px;"><span class="tag ${b.unlocked ? "tag-gold" : ""}">${b.unlocked ? "✨ 已獲得" : "🔒 未解鎖"}</span></div>
+                  </div>
+                `).join("")}
+              </div>
+            `,
+            actions: [{ label: "關閉", className: "btn btn-primary" }]
+          });
+        };
+      });
+    }
     if (state.teacherTab === "students") {
-      document.getElementById("btnAddSingleStudent").onclick = async () => {
+      const addStuBtn = document.getElementById("btnAddSingleStudent");
+      if (addStuBtn) addStuBtn.onclick = async () => {
         if (!isSuper) return showToast("此操作僅限超級管理員。");
         const year = document.getElementById("newStuYear").value.trim() || "2026-2027";
         const className = document.getElementById("newStuClass").value.trim() || "1S";
@@ -7201,7 +7955,8 @@ window.POSTER_ENGINE = (function () {
         showToast(res.ok ? `✅ 已加入學生：${className}(${classNo}) ${name}！` : ("新增失敗：" + (res.error || "")));
         render();
       };
-      document.getElementById("btnBulkImportStudents").onclick = async () => {
+      const bulkBtn = document.getElementById("btnBulkImportStudents");
+      if (bulkBtn) bulkBtn.onclick = async () => {
         if (!isSuper) return showToast("此操作僅限超級管理員。");
         showToast("正在批量寫入安全雲端…");
         const res = await window.STORAGE.importStudentsFromText(document.getElementById("bulkStuInput").value);
@@ -7286,6 +8041,7 @@ window.POSTER_ENGINE = (function () {
 
   render();
 })();
+
 
   </script>
 </body>
